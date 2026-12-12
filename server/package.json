@@ -11,7 +11,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
-    "test:integration": "vitest run tests/integration"
+    "test:integration": "vitest run tests/integration",
+    "seed": "node scripts/seed.js",
+    "seed:admin": "node scripts/seed.js --admin-only"
   },
   "keywords": [],
   "type": "commonjs",
