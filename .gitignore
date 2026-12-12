@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+!/server/.env.production.example
 
 # Logs
 *.log
