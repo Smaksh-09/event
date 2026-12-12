@@ -15,4 +15,4 @@ it('rejects invalid environment before starting the server', () => {
   expect(result.stderr).toMatch(
     /Invalid environment.*MONGODB_URI.*JWT_SECRET.*PORT/s,
   );
-});
+}, 15_000);

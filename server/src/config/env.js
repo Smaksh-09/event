@@ -4,33 +4,41 @@ const { z } = require('zod');
 
 class ConfigurationError extends Error {}
 
-const schema = z.object({
-  MONGODB_URI: z.string().regex(/^mongodb(?:\+srv)?:\/\/\S+$/),
-  JWT_SECRET: z
-    .string()
-    .refine((value) => Buffer.byteLength(value.trim()) >= 32),
-  CLIENT_ORIGIN: z
-    .string()
-    .url()
-    .refine((value) => {
-      try {
-        const url = new URL(value);
-        return (
-          ['http:', 'https:'].includes(url.protocol) && url.origin === value
-        );
-      } catch {
-        return false;
-      }
-    }),
-  PORT: z
-    .string()
-    .regex(/^\d+$/)
-    .default('3000')
-    .pipe(z.coerce.number().int().min(1).max(65535)),
-  NODE_ENV: z
-    .enum(['development', 'test', 'production'])
-    .default('development'),
-});
+const schema = z
+  .object({
+    MONGODB_URI: z.string().regex(/^mongodb(?:\+srv)?:\/\/\S+$/),
+    JWT_SECRET: z
+      .string()
+      .refine((value) => Buffer.byteLength(value.trim()) >= 32),
+    CLIENT_ORIGIN: z
+      .string()
+      .url()
+      .refine((value) => {
+        try {
+          const url = new URL(value);
+          return (
+            ['http:', 'https:'].includes(url.protocol) && url.origin === value
+          );
+        } catch {
+          return false;
+        }
+      }),
+    PORT: z
+      .string()
+      .regex(/^\d+$/)
+      .default('3000')
+      .pipe(z.coerce.number().int().min(1).max(65535)),
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
+    COOKIE_CROSS_SITE: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((value) => value === 'true'),
+  })
+  .refine((env) => !env.COOKIE_CROSS_SITE || env.NODE_ENV === 'production', {
+    path: ['COOKIE_CROSS_SITE'],
+  });
 
 function loadEnv() {
   const { error } = dotenv.config({
