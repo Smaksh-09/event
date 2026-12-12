@@ -1,6 +1,6 @@
 # Eventra
 
-**A concurrency-safe event discovery, ticket booking and event management platform built with React, TypeScript, Express and MongoDB.**
+**A concurrency-safe event discovery, ticket booking and event management platform built with React, Javascript, Express and MongoDB.**
 
 ## Try it
 
@@ -48,7 +48,7 @@ The app is a modular monolith: one Express API with `auth`, `events`, and `booki
 
 ## Stack
 
-- **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod
+- **Frontend:** React 19, JavaScript, Vite, React Router, TanStack Query, React Hook Form, Zod
 - **Backend:** Node.js, Express 5, Mongoose, Zod, JWT, bcrypt
 - **Database:** MongoDB Atlas
 - **Verification:** Vitest, Supertest, Testing Library, replica-set integration tests with `mongodb-memory-server`
