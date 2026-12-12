@@ -121,6 +121,7 @@ Base path `/api`; JSON responses; validate all path IDs, query parameters, and r
 |---|---|---|
 | `POST /auth/register` | Public | Validate name/email/password, force role `USER`, create account, return 201 and authentication result. |
 | `POST /auth/login` | Public | Verify credentials; return generic 401 on failure. |
+| `POST /auth/logout` | Public, trusted origin | Clear the session cookie and return `{ signedOut: true }`. |
 | `GET /auth/me` | Protected | Return the current public account. |
 | `GET /events` | Protected | List upcoming, non-deleted events with bounded pagination and deterministic sort. |
 | `GET /events/search` | Protected | Combine name, venue, category, date range, and price range filters; paginate and sort. Register before `/:id`. |

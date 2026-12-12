@@ -61,19 +61,28 @@ async function login(User, { email, password }) {
 }
 
 function setSession(res, user, config) {
-  const secure = config.NODE_ENV === 'production';
   const token = jwt.sign({ purpose }, config.JWT_SECRET, {
     algorithm: 'HS256',
     subject: String(user._id),
     expiresIn: lifetime,
   });
   res.cookie(cookieName, token, {
-    httpOnly: true,
-    secure,
-    sameSite: config.COOKIE_CROSS_SITE ? 'none' : 'lax',
-    path: '/api',
+    ...sessionCookieOptions(config),
     maxAge: lifetime * 1000,
   });
+}
+
+function sessionCookieOptions(config) {
+  return {
+    httpOnly: true,
+    secure: config.NODE_ENV === 'production',
+    sameSite: config.COOKIE_CROSS_SITE ? 'none' : 'lax',
+    path: '/api',
+  };
+}
+
+function clearSession(res, config) {
+  res.clearCookie(cookieName, sessionCookieOptions(config));
 }
 
 function verifiedSubject(req) {
@@ -102,6 +111,7 @@ module.exports = {
   register,
   login,
   setSession,
+  clearSession,
   verifiedSubject,
   hashPassword,
 };

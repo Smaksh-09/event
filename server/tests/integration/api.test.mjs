@@ -34,6 +34,15 @@ const send = (method, path, cookie) => {
   return cookie ? req.set('Cookie', cookie) : req;
 };
 
+it('clears the HttpOnly session cookie on sign out', async () => {
+  const user = await register();
+  const response = await send('post', '/auth/logout', user.cookie).expect(200);
+  expect(response.headers['set-cookie'][0]).toMatch(
+    /eventra_token=; Path=\/api; Expires=.*HttpOnly; SameSite=Lax/i,
+  );
+  expect(response.body.data).toEqual({ signedOut: true });
+});
+
 it('keeps authentication rate limits separate for Vercel client IPs', async () => {
   vi.stubEnv('VERCEL', '1');
   try {

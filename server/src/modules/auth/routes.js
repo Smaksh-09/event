@@ -24,6 +24,10 @@ function authRoutes(router, loadModels, limiter) {
       return ok(res, auth.publicUser(user));
     },
   );
+  router.post('/auth/logout', (req, res) => {
+    auth.clearSession(res, req.config);
+    return ok(res, { signedOut: true });
+  });
   router.get('/auth/me', authenticate(loadModels), (req, res) =>
     ok(res, auth.publicUser(req.user)),
   );
