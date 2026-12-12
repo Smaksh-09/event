@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon --watch src --watch index.js --watch start.js start.js",
+    "dev": "nodemon --watch src --watch index.js --watch start.js --exec \"node --env-file-if-exists=.env.local\" start.js",
     "start": "node start.js",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -12,8 +12,8 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "seed": "node scripts/seed.js",
-    "seed:admin": "node scripts/seed.js --admin-only"
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.js",
+    "seed:admin": "node --env-file-if-exists=.env.local scripts/seed.js --admin-only"
   },
   "keywords": [],
   "type": "commonjs",
