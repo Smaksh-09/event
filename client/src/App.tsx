@@ -85,6 +85,10 @@ export default function App() {
           <Route path="/events/:id" element={<EventDetails />} />
           <Route path="/bookings" element={<Bookings />} />
           <Route element={<Protected admin />}>
+            <Route
+              path="/admin"
+              element={<Navigate to="/admin/events" replace />}
+            />
             <Route path="/admin/events" element={<AdminEvents />} />
           </Route>
           <Route

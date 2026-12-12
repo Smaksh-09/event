@@ -1,13 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import {
-  Link,
-  Navigate,
-  Outlet,
-  useLocation,
-  useNavigate,
-} from 'react-router-dom'
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { z } from 'zod'
 import { api, clearSession, message, sessionKey } from '../lib/api'
@@ -74,7 +68,6 @@ type AuthValues = z.infer<ReturnType<typeof authSchema>>
 export function AuthPage({ register = false }: { register?: boolean }) {
   const session = useSession()
   const client = useQueryClient()
-  const navigate = useNavigate()
   const location = useLocation()
   const state: unknown = location.state
   const parsed = z
@@ -89,7 +82,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         ),
     })
     .safeParse(state)
-  const next = parsed.data?.returnTo ?? '/events'
   const form = useForm<AuthValues>({
     resolver: zodResolver(authSchema(register)),
     defaultValues: { name: '', email: '', password: '' },
@@ -103,10 +95,14 @@ export function AuthPage({ register = false }: { register?: boolean }) {
     onSuccess: ({ data }) => {
       clearSession(client)
       client.setQueryData(sessionKey, data)
-      void navigate(next, { replace: true })
     },
   })
-  if (session.data) return <Navigate to={next} replace />
+  if (session.data) {
+    const next =
+      parsed.data?.returnTo ??
+      (session.data.role === 'ADMIN' ? '/admin/events' : '/events')
+    return <Navigate to={next} replace />
+  }
   const errors = form.formState.errors
   return (
     <main className="auth-layout">

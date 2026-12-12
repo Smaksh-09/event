@@ -91,6 +91,38 @@ it('blocks customer access to admin routes', async () => {
   expect(api.mock.calls.every(([url]) => url.endsWith('/auth/me'))).toBe(true)
 })
 
+it.each(['/login', '/admin'])(
+  'takes an admin from %s to event management after sign-in',
+  async (path) => {
+    let signedIn = false
+    const admin = { ...account, role: 'ADMIN' }
+    const api = open(path, (url) => {
+      if (url.endsWith('/auth/login')) {
+        signedIn = true
+        return ok(admin)
+      }
+      if (url.endsWith('/auth/me')) {
+        return signedIn
+          ? ok(admin)
+          : failure(401, 'UNAUTHORIZED', 'Authentication required')
+      }
+      return ok([event], meta)
+    })
+
+    const submit = await screen.findByRole('button', { name: 'Sign in' })
+    await userEvent.type(screen.getByLabelText('Email address'), account.email)
+    await userEvent.type(screen.getByLabelText('Password'), 'valid-password')
+    await userEvent.click(submit)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Manage events' }),
+    ).toBeTruthy()
+    expect(api.mock.calls.some(([url]) => url.includes('/admin/events?'))).toBe(
+      true,
+    )
+  },
+)
+
 it('disables booking when an event is sold out', async () => {
   open('/events/event-1', (url) =>
     url.endsWith('/auth/me')
