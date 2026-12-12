@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon --watch src --watch index.js index.js",
-    "start": "node index.js",
+    "dev": "nodemon --watch src --watch index.js --watch start.js start.js",
+    "start": "node start.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -1,6 +1,4 @@
-const { startServer } = require('./src/server');
+const express = require('express');
+const { configureApp } = require('./src/app');
 
-startServer().catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+module.exports = configureApp(express());

@@ -2,6 +2,8 @@ const { resolve } = require('node:path');
 const dotenv = require('dotenv');
 const { z } = require('zod');
 
+class ConfigurationError extends Error {}
+
 const schema = z.object({
   MONGODB_URI: z.string().regex(/^mongodb(?:\+srv)?:\/\/\S+$/),
   JWT_SECRET: z
@@ -36,7 +38,7 @@ function loadEnv() {
     quiet: true,
   });
   if (error && error.code !== 'ENOENT') {
-    throw new Error('Could not read server environment file.');
+    throw new ConfigurationError('Could not read server environment file.');
   }
 
   const result = schema.safeParse(process.env);
@@ -44,9 +46,9 @@ function loadEnv() {
     const fields = result.error.issues
       .map(({ path }) => path.join('.'))
       .join(', ');
-    throw new Error(`Invalid environment. Check: ${fields}.`);
+    throw new ConfigurationError(`Invalid environment. Check: ${fields}.`);
   }
   return result.data;
 }
 
-module.exports = { loadEnv };
+module.exports = { ConfigurationError, loadEnv };

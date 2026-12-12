@@ -36,9 +36,8 @@ export function useTestDatabase(registerModels) {
       binary: { downloadDir },
       replSet: { count: 1, storageEngine: 'wiredTiger' },
     });
-    database.connection = mongoose.createConnection(replicaSet.getUri(), {
-      dbName: name,
-    });
+    database.uri = replicaSet.getUri(name);
+    database.connection = mongoose.createConnection(database.uri);
     await database.connection.asPromise();
     database.models = registerModels(database.connection);
     await Promise.all(

@@ -1,13 +1,12 @@
 const { once } = require('node:events');
-const { createApp } = require('./app');
 const { loadEnv } = require('./config/env');
 const { connectDatabase, disconnectDatabase } = require('./config/database');
 
-async function startServer() {
+async function startServer(app) {
   const env = loadEnv();
   await connectDatabase(env.MONGODB_URI);
 
-  const server = createApp().listen(env.PORT);
+  const server = app.listen(env.PORT);
   try {
     await once(server, 'listening');
   } catch {
