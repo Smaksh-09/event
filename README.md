@@ -17,8 +17,6 @@
 
 Use this account to explore the administrative event and inventory management workflows. Please use dedicated test events when demonstrating changes.
 
-![Eventra application](client/public/eventra-live.jpg)
-
 ## Overview
 
 Event organizers need a reliable way to manage ticket inventory, while attendees need to discover events, reserve tickets and manage their bookings. Eventra brings these workflows together, with particular attention to preventing overselling, duplicate cancellations and inconsistent booking records.
